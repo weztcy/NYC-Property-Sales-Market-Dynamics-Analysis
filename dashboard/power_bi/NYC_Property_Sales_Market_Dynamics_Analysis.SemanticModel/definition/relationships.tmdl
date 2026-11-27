@@ -1,0 +1,17 @@
+relationship 20a9042c-7568-489b-8a7d-4de366b483ce
+	fromColumn: Fact_Property_Sales.borough_code
+	toColumn: Dim_Borough.borough_code
+
+relationship 50fcabb7-2aeb-4349-a898-1bbccefd0a6c
+	fromColumn: Fact_Property_Sales.sale_date
+	toColumn: Dim_Date.Date
+
+relationship 200b6bf8-4edb-4718-8912-56dea49d09fa
+	fromColumn: Fact_Property_Sales.property_group
+	toColumn: Dim_Property_Group.property_group
+
+relationship 217123c4-3dff-473c-9fee-a6372eaad200
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Dim_Date.Date
+	toColumn: LocalDateTable_ddf8ed09-5aab-4973-bacf-287d761d32ac.Date
+

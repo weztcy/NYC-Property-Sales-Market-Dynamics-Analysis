@@ -1,0 +1,84 @@
+table Dim_Date
+	lineageTag: 9080aef3-640f-4473-be96-bbccc3a698e8
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		lineageTag: 1afa578c-fcfe-4a83-ae3c-9cc85bf3347d
+		summarizeBy: none
+		sourceColumn: Date
+
+		variation Variation
+			isDefault
+			relationship: 217123c4-3dff-473c-9fee-a6372eaad200
+			defaultHierarchy: LocalDateTable_ddf8ed09-5aab-4973-bacf-287d761d32ac.'Date Hierarchy'
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: dbb706a1-6407-4fc3-87b6-a6650543b7ea
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column MonthNum
+		dataType: int64
+		formatString: 0
+		lineageTag: c48a0419-97da-42e4-8c96-682774334648
+		summarizeBy: sum
+		sourceColumn: MonthNum
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonthSort
+		dataType: int64
+		formatString: 0
+		lineageTag: 4148acf8-9fa6-4aed-bf7f-840c84db9a72
+		summarizeBy: sum
+		sourceColumn: YearMonthSort
+
+		annotation SummarizationSetBy = Automatic
+
+	column YearMonth
+		dataType: string
+		lineageTag: 7cd4d3b3-323a-416a-883e-607e504c7d62
+		summarizeBy: none
+		sourceColumn: YearMonth
+		sortByColumn: YearMonthSort
+
+	column MonthLabel
+		dataType: string
+		lineageTag: f4c04327-9e92-4405-8511-e45dc6554d2f
+		summarizeBy: none
+		sourceColumn: MonthLabel
+		sortByColumn: YearMonthSort
+
+	column Quarter
+		dataType: string
+		lineageTag: 4cc7140e-8f11-4d30-8f5e-4025c7f3bc2a
+		summarizeBy: none
+		sourceColumn: Quarter
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2016, 9, 1),
+				    EndDate = #date(2017, 8, 31),
+				    DayCount = Duration.Days(EndDate - StartDate) + 1,
+				    DateList = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    DateTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}),
+				    TypedDate = Table.TransformColumnTypes(DateTable, {"Date", type date}),
+				    AddYear = Table.AddColumn(TypedDate, "Year", each Date.Year([Date]), Int64.Type),
+				    AddMonthNum = Table.AddColumn(AddYear, "MonthNum", each Date.Month([Date]), Int64.Type),
+				    AddYMSort = Table.AddColumn(AddMonthNum, "YearMonthSort", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    AddYM = Table.AddColumn(AddYMSort, "YearMonth", each Date.ToText([Date], "yyyy-MM", "en-US"), type text),
+				    AddML = Table.AddColumn(AddYM, "MonthLabel", each Date.ToText([Date], "MMM yy", "en-US"), type text),
+				    AddQtr = Table.AddColumn(AddML, "Quarter", each Text.From(Date.Year([Date])) & " Q" & Text.From(Date.QuarterOfYear([Date])), type text)
+				in
+				    AddQtr
+

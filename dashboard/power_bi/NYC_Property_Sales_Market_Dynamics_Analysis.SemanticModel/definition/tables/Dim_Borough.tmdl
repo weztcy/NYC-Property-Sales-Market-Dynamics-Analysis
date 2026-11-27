@@ -1,0 +1,25 @@
+table Dim_Borough
+	lineageTag: cad7872f-e62c-4240-b306-40009610deb4
+
+	column borough_code
+		dataType: int64
+		isKey
+		formatString: 0
+		lineageTag: 99ec46ee-a91c-4ec0-ab4f-552fc8249ec5
+		summarizeBy: none
+		sourceColumn: borough_code
+
+	column borough_name
+		dataType: string
+		lineageTag: 46a41be5-1d5f-4968-ae39-9f14f869dc0c
+		summarizeBy: none
+		sourceColumn: borough_name
+
+	partition Dim_Borough = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [borough_code = Int64.Type, borough_name = text], { {1, "Manhattan"}, {2, "Bronx"}, {3, "Brooklyn"}, {4, "Queens"}, {5, "Staten Island"} })
+				in
+				    Source
+

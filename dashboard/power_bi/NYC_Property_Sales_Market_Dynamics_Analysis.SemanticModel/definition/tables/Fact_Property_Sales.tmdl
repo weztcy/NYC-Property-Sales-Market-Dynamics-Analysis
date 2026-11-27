@@ -1,0 +1,180 @@
+table Fact_Property_Sales
+	lineageTag: 02f661ce-2f42-4fe0-bc8b-95bc1a7b3533
+
+	column record_id
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e647f6f-355a-4ee0-b17c-dd4a861a5993
+		summarizeBy: none
+		sourceColumn: record_id
+
+	column borough_code
+		dataType: int64
+		formatString: 0
+		lineageTag: 0c6b8e02-d299-4d9c-b8dd-0369227cad1e
+		summarizeBy: none
+		sourceColumn: borough_code
+
+	column borough_name
+		dataType: string
+		lineageTag: 9a49d0a9-48f2-4ee7-905c-1c8384844e6d
+		summarizeBy: none
+		sourceColumn: borough_name
+
+	column neighborhood
+		dataType: string
+		lineageTag: 0a374285-62a2-44e3-9fdd-20524af32db0
+		summarizeBy: none
+		sourceColumn: neighborhood
+
+	column building_class_category
+		dataType: string
+		lineageTag: 05839001-f0e5-4cbf-8855-e609f7ced484
+		summarizeBy: none
+		sourceColumn: building_class_category
+
+	column property_group
+		dataType: string
+		lineageTag: fdb8c611-0ed0-454a-89da-32640cf329e7
+		summarizeBy: none
+		sourceColumn: property_group
+
+	column bbl
+		dataType: string
+		lineageTag: 61f43778-4c35-4e04-a6e1-3eee95d6a9b5
+		summarizeBy: none
+		sourceColumn: bbl
+
+	column address
+		dataType: string
+		lineageTag: 6209ba74-215d-41d3-979b-c319104f0031
+		summarizeBy: none
+		sourceColumn: address
+
+	column zip_code
+		dataType: string
+		lineageTag: 7c598b34-77be-495f-b197-69f487fe6f56
+		summarizeBy: none
+		sourceColumn: zip_code
+
+	column residential_units
+		dataType: int64
+		formatString: #,0
+		lineageTag: d94ad415-fcb4-42f7-92b0-9378dcb71e4e
+		summarizeBy: sum
+		sourceColumn: residential_units
+
+	column commercial_units
+		dataType: int64
+		formatString: #,0
+		lineageTag: ee8f4a51-f140-4c2c-9244-b3de298a6f54
+		summarizeBy: sum
+		sourceColumn: commercial_units
+
+	column total_units
+		dataType: int64
+		formatString: #,0
+		lineageTag: 37ce784a-e769-4e1f-94a5-b4716dd26c61
+		summarizeBy: sum
+		sourceColumn: total_units
+
+	column land_sqft
+		dataType: double
+		formatString: #,0
+		lineageTag: 7b343c53-c418-4280-809f-747fc913b4e5
+		summarizeBy: sum
+		sourceColumn: land_sqft
+
+	column gross_sqft
+		dataType: double
+		formatString: #,0
+		lineageTag: 301506e9-f31b-467e-a359-88d78491f94d
+		summarizeBy: sum
+		sourceColumn: gross_sqft
+
+	column year_built
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e371b57-98a0-4800-b219-9cb552722256
+		summarizeBy: none
+		sourceColumn: year_built
+
+	column building_era
+		dataType: string
+		lineageTag: 8ed488b2-5ea7-438b-b1df-21413888bb81
+		summarizeBy: none
+		sourceColumn: building_era
+
+	column tax_class_at_sale
+		dataType: int64
+		formatString: 0
+		lineageTag: 25d9a9ee-e839-4e16-a107-a54c570b8ea1
+		summarizeBy: none
+		sourceColumn: tax_class_at_sale
+
+	column tax_class_desc
+		dataType: string
+		lineageTag: 7030e7d6-fed1-455a-89b1-81a0d342edc0
+		summarizeBy: none
+		sourceColumn: tax_class_desc
+
+	column sale_price
+		dataType: double
+		formatString: $#,0
+		lineageTag: 05912f3a-06fd-4d86-8248-93d9e1c7ffd4
+		summarizeBy: sum
+		sourceColumn: sale_price
+
+	column market_sale_price
+		dataType: double
+		formatString: $#,0
+		lineageTag: 5f99756c-87a3-4bb2-8b6a-3e63131c6c71
+		summarizeBy: sum
+		sourceColumn: market_sale_price
+
+	column sale_date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 6cfd49cd-77fd-4129-b79c-7a2d998275b5
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column price_status
+		dataType: string
+		lineageTag: f4dd1f0b-1731-4243-9d63-5f51c890d11e
+		summarizeBy: none
+		sourceColumn: price_status
+
+	column is_valid_market_sale
+		dataType: int64
+		formatString: 0
+		lineageTag: 78ece3a9-0c0d-46cc-bdb2-7cd31a8c51ca
+		summarizeBy: sum
+		sourceColumn: is_valid_market_sale
+
+	column price_tier
+		dataType: string
+		lineageTag: 1ad5ebd4-3588-47ee-846f-254ac502a2dd
+		summarizeBy: none
+		sourceColumn: price_tier
+
+	column price_per_gross_sqft
+		dataType: double
+		formatString: $#,0.00
+		lineageTag: 663ce5cd-baf7-4011-b175-b90333c84ce4
+		summarizeBy: average
+		sourceColumn: price_per_gross_sqft
+
+	partition Fact_Property_Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("d:\Business_Intelligence_Datasets\03. Power BI\11_nyc-property-sales\dataset\nyc-rolling-sales_transformed.csv"), [Delimiter=",", Columns=40, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    SelectedCols = Table.SelectColumns(PromotedHeaders, {"record_id", "borough_code", "borough_name", "neighborhood", "building_class_category", "property_group", "bbl", "address", "zip_code", "residential_units", "commercial_units", "total_units", "land_sqft", "gross_sqft", "year_built", "building_era", "tax_class_at_sale", "tax_class_desc", "sale_price", "market_sale_price", "sale_date", "price_status", "is_valid_market_sale", "price_tier", "price_per_gross_sqft"}),
+				    TypedCols = Table.TransformColumnTypes(SelectedCols, {{"record_id", Int64.Type}, {"borough_code", Int64.Type}, {"borough_name", type text}, {"neighborhood", type text}, {"building_class_category", type text}, {"property_group", type text}, {"bbl", type text}, {"address", type text}, {"zip_code", type text}, {"residential_units", Int64.Type}, {"commercial_units", Int64.Type}, {"total_units", Int64.Type}, {"land_sqft", type number}, {"gross_sqft", type number}, {"year_built", Int64.Type}, {"building_era", type text}, {"tax_class_at_sale", Int64.Type}, {"tax_class_desc", type text}, {"sale_price", type number}, {"market_sale_price", type number}, {"sale_date", type date}, {"price_status", type text}, {"is_valid_market_sale", Int64.Type}, {"price_tier", type text}, {"price_per_gross_sqft", type number}}, "en-US")
+				in
+				    TypedCols
+

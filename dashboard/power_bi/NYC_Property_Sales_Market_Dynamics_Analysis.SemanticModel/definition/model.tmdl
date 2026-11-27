@@ -1,0 +1,22 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["Fact_Property_Sales","Dim_Borough","Dim_Date","Dim_Property_Group","_Measures"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+ref table Fact_Property_Sales
+ref table Dim_Borough
+ref table Dim_Date
+ref table Dim_Property_Group
+ref table _Measures
+ref table DateTableTemplate_f062439f-73ae-4d09-8808-3f349b726211
+ref table LocalDateTable_ddf8ed09-5aab-4973-bacf-287d761d32ac
+

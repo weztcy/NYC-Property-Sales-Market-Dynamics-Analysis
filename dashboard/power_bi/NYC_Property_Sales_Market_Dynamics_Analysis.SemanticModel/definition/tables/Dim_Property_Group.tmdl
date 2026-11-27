@@ -1,0 +1,33 @@
+table Dim_Property_Group
+	lineageTag: dda27c45-6071-4f7e-953a-51883c6c2a15
+
+	column property_group
+		dataType: string
+		isKey
+		lineageTag: 60f6a68a-3767-490a-b669-e57f258824ed
+		summarizeBy: none
+		sourceColumn: property_group
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 0205086b-2e5f-4b12-8596-9a6768569cb1
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	partition Dim_Property_Group = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [property_group = text, sort_order = Int64.Type], {
+				        {"Condo Apartments", 1},
+				        {"Commercial & Institutional", 2},
+				        {"1-3 Family & Small Res.", 3},
+				        {"Multifamily Rentals", 4},
+				        {"Co-op Apartments", 5},
+				        {"Other / Special", 6},
+				        {"Vacant Land", 7}
+				    })
+				in
+				    Source
+

@@ -1,0 +1,58 @@
+table _Measures
+	lineageTag: ef07246f-e218-43b2-80fd-192c20a73ca8
+
+	measure 'Total Transaksi Bersih' = COUNTROWS(Fact_Property_Sales)
+		formatString: #,0
+		lineageTag: c3fbdfc5-d3a4-4610-af61-929c1d7777a0
+
+	measure 'Valid Market Sales' = CALCULATE(COUNTROWS(Fact_Property_Sales), Fact_Property_Sales[is_valid_market_sale] = 1)
+		formatString: #,0
+		lineageTag: 92658721-9b07-4647-b484-e88edbaf7a75
+
+	measure 'Rasio Penjualan Valid (%)' = DIVIDE([Valid Market Sales], [Total Transaksi Bersih], 0)
+		formatString: 0.0%
+		lineageTag: 4be069d1-4e7e-432f-a6b3-c7ad20cbd71f
+
+	measure 'Total Volume Pasar ($)' = CALCULATE(SUM(Fact_Property_Sales[market_sale_price]), Fact_Property_Sales[is_valid_market_sale] = 1)
+		formatString: $#,0,,"B";($#,0,,"B");"-"
+		lineageTag: adc49b88-82c2-46ac-935c-f47bb318d5a7
+
+	measure 'Total Volume Miliar ($)' = DIVIDE([Total Volume Pasar ($)], 1000000000, 0)
+		formatString: $#,0.00"B"
+		lineageTag: 56050750-6a03-48f9-b44c-d2b874baf883
+
+	measure 'Median Harga Pasar ($)' = CALCULATE(MEDIAN(Fact_Property_Sales[market_sale_price]), Fact_Property_Sales[is_valid_market_sale] = 1)
+		formatString: $#,0
+		lineageTag: 036f024b-553f-4e50-be68-563c95b4a6a2
+
+	measure 'Rata-Rata Harga Pasar ($)' = CALCULATE(AVERAGE(Fact_Property_Sales[market_sale_price]), Fact_Property_Sales[is_valid_market_sale] = 1)
+		formatString: $#,0
+		lineageTag: 116a1adb-f09d-4201-98c5-0c2752b0b6c5
+
+	measure 'Median Harga / Gross SqFt ($)' = CALCULATE(MEDIAN(Fact_Property_Sales[price_per_gross_sqft]), NOT(ISBLANK(Fact_Property_Sales[price_per_gross_sqft])))
+		formatString: $#,0.00
+		lineageTag: 030acb79-c431-47c0-aa62-4c96f2a6087b
+
+	measure 'Pangsa Volume Pasar (%)' = DIVIDE([Total Volume Pasar ($)], CALCULATE([Total Volume Pasar ($)], ALLSELECTED(Fact_Property_Sales)), 0)
+		formatString: 0.0%
+		lineageTag: 3d9a25f6-7c98-47e4-8a86-bd2a704a860e
+
+	measure 'Pangsa Transaksi Valid (%)' = DIVIDE([Valid Market Sales], CALCULATE([Valid Market Sales], ALLSELECTED(Fact_Property_Sales)), 0)
+		formatString: 0.0%
+		lineageTag: 50499b99-99c9-4b92-8bd2-f458c8c49db5
+
+	column Dummy
+		dataType: int64
+		isHidden
+		lineageTag: 8277af9a-2097-47ff-b690-61767d56ea2d
+		summarizeBy: none
+		sourceColumn: Dummy
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = Int64.Type], {{1}})
+				in
+				    Source
+
