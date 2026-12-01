@@ -67,7 +67,7 @@ The project follows the standardized 10-stage Data Analytics workflow, with full
 
 ## Data Cleaning
 
-Systematic data cleaning was executed in [02_clean_and_transform.py](script/02_clean_and_transform.py) to eliminate export artifacts, standardize borough-specific missing-value conventions, and establish a unique surrogate key without discarding legitimate commercial outliers.
+Systematic data cleaning was executed in [02_clean_and_transform.py](scripts/02_clean_and_transform.py) to eliminate export artifacts, standardize borough-specific missing-value conventions, and establish a unique surrogate key without discarding legitimate commercial outliers.
 
 | Issue | Affected Columns | Treatment | Impact |
 |---|---|---|---|
@@ -97,11 +97,11 @@ Feature engineering expanded the cleaned 22-column dataset into a 40-column anal
 
 1. Built the Star Schema in TMDL with `Fact_Property_Sales` linked via Many-to-One single-direction relationships to `Dim_Borough`, `Dim_Date` (365 continuous days), and `Dim_Property_Group`.
 2. Created centralized DAX measures in `_Measures` enforcing `is_valid_market_sale = 1` across volume, median, mean, and market-share calculations.
-3. Reconciled all Power BI DAX measures against Python outputs to 100% precision using [04_validate_model_reconciliation.py](script/04_validate_model_reconciliation.py).
+3. Reconciled all Power BI DAX measures against Python outputs to 100% precision using [04_validate_model_reconciliation.py](scripts/04_validate_model_reconciliation.py).
 
 ## Statistical Analysis
 
-Due to extreme right-skewness in valid market sale prices (`skewness = 113.82`; mean `$1,528,232.72` vs. median `$640,000`), non-parametric hypothesis testing and rank correlation were executed in [03_eda_and_analysis.py](script/03_eda_and_analysis.py).
+Due to extreme right-skewness in valid market sale prices (`skewness = 113.82`; mean `$1,528,232.72` vs. median `$640,000`), non-parametric hypothesis testing and rank correlation were executed in [03_eda_and_analysis.py](scripts/03_eda_and_analysis.py).
 
 | Statistical Test / Metric | Variables Tested | Result | Statistical Conclusion |
 |---|---|---|---|
@@ -312,10 +312,10 @@ Both the Python analytical pipeline and the Power BI semantic model can be repro
    ```
 3. **Run the profiling, cleaning/transformation, EDA/statistical testing, and DAX reconciliation scripts in sequence:**
    ```bash
-   python script/01_profile_and_clean.py
-   python script/02_clean_and_transform.py
-   python script/03_eda_and_analysis.py
-   python script/04_validate_model_reconciliation.py
+   python scripts/01_profile_and_clean.py
+   python scripts/02_clean_and_transform.py
+   python scripts/03_eda_and_analysis.py
+   python scripts/04_validate_model_reconciliation.py
    ```
 4. **Open and refresh the Power BI Project:** Open [NYC_Property_Sales_Market_Dynamics_Analysis.pbip](dashboard/power_bi/NYC_Property_Sales_Market_Dynamics_Analysis.pbip) in Microsoft Power BI Desktop, verify the local file path parameter to `dataset/nyc-rolling-sales_transformed.csv` if prompted, and click **Refresh** to inspect the interactive `Market Dynamics Overview` dashboard.
 
@@ -326,7 +326,7 @@ Contributions that enhance data enrichment, multi-year longitudinal coverage, or
 1. Fork the repository.
 2. Create a feature branch (`git checkout -b feature/your-enhancement`).
 3. Make your changes cleanly while preserving raw dataset integrity.
-4. Validate Python outputs and DAX reconciliation via `python script/04_validate_model_reconciliation.py`.
+4. Validate Python outputs and DAX reconciliation via `python scripts/04_validate_model_reconciliation.py`.
 5. Commit and push your branch to your fork.
 6. Open a pull request with a clear explanation of the analytical or visual improvement.
 
